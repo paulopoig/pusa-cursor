@@ -1,0 +1,34 @@
+PUSA CURSOR 2.1
+Developed by P. DANQUE (@krukkrukimamorz)
+
+UPDATING FROM AN OLDER VERSION
+1. Right-click the cat icon near the clock and click Turn off (or Quit).
+2. Delete the old folder. Your coat, pointer, size and sounds carry over.
+
+START IT (Windows 10 or 11, 64-bit)
+1. Right-click the zip and click Extract All.
+2. Put the folder where you want to keep it, then open Pusa Cursor.exe.
+3. If Windows shows a warning (the app is home-made and not signed) and you want
+   to run it, click More info, then Run anyway.
+
+HELP
+Click Help in the app, or right-click the cat icon by the clock.
+
+SHORTCUTS
+Ctrl + Alt + P   hide the cat or bring it back
+Ctrl + Alt + R   rest the cat or wake it up
+
+TURN IT OFF
+Click Turn off in the app, on the cat icon by the clock, or on the resting cat's
+right-click menu. The X only closes the window and keeps the cat running.
+
+REMOVE IT
+Turn off "Start when I sign in" in More, turn off the app, then delete the folder.
+Settings are in %APPDATA%\Pusa Cursor.
+
+PRIVACY
+It reads where the pointer is, its shape and the mouse buttons. It does not read
+what you type in other apps, and it has no code that goes online.
+
+License: MIT. You can use and share the app if you keep the credit.
+Fonts: Nunito and Baloo 2, under the SIL Open Font License (see the Licenses folder).
