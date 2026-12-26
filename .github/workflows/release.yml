@@ -1,0 +1,31 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64 zip
+      - run: bash build.sh
+      - run: |
+          mkdir -p "out/Pusa Cursor/Licenses"
+          cp "Pusa Cursor.exe" "READ ME FIRST.txt" "out/Pusa Cursor/"
+          cp licenses/* "out/Pusa Cursor/Licenses/"
+          cp LICENSE "out/Pusa Cursor/Licenses/MIT-Pusa-Cursor.txt"
+          cd out && zip -9 -r ../Pusa-Cursor-Windows.zip "Pusa Cursor"
+          cd .. && sha256sum Pusa-Cursor-Windows.zip > SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pusa-Cursor-Windows
+          path: Pusa-Cursor-Windows.zip
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Pusa Cursor $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" Pusa-Cursor-Windows.zip SHA256.txt --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
